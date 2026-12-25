@@ -3446,6 +3446,8 @@ class ParserFeatures(VirtCLIParser):
         cls.add_arg("vmcoreinfo.state", "vmcoreinfo", is_onoff=True)
         cls.add_arg("ioapic.driver", "ioapic_driver")
         cls.add_arg("msrs.unknown", "msrs_unknown")
+        cls.add_arg("tcg.tb-cache", "tcg_tb_cache")
+        cls.add_arg("tcg.tb-cache.unit", "tcg_tb_cache_unit")
 
 
 ###################

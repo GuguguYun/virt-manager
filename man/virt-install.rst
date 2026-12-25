@@ -536,6 +536,13 @@ apic, eoi, privnet, and hyperv features. Some examples:
     require this feature to be present. (QEMU supports SMM only with q35 machine
     type.)
 
+``--features tcg.tb-cache=2,tcg.tb-cache.unit=GiB``
+    Set the size of QEMU's translation block cache, which is used when the
+    guest CPU is emulated (TCG) instead of using hardware virtualization, for
+    example to run an x86_64 guest on an aarch64 host. A larger cache can
+    make emulated guests faster, at the cost of host memory. The size is in
+    KiB unless tcg.tb-cache.unit is given; QEMU takes it in whole MiB.
+
 Use --features=? to see a list of all available sub options.
 Complete details at https://libvirt.org/formatdomain.html#hypervisor-features
 

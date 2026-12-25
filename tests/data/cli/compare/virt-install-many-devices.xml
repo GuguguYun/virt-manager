@@ -167,6 +167,9 @@
     <vmcoreinfo state="on"/>
     <ioapic driver="qemu"/>
     <msrs unknown="ignore"/>
+    <tcg>
+      <tb-cache unit="MiB">256</tb-cache>
+    </tcg>
   </features>
   <cpu mode="custom" match="strict" check="partial">
     <model fallback="allow" vendor_id="GenuineIntel">foobar</model>
