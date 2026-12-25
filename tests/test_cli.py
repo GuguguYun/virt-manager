@@ -2432,6 +2432,7 @@ c.add_compare(
     "--boot loader=foo.bar,useserial=on,init=/bin/bash,nvram=/test/nvram.img,os_type=hvm,domain_type=test,loader.readonly=on,loader.secure=no,machine=,smbios_mode=emulate",
     "edit-simple-boot",
 )
+c.add_compare("--boot network,cdrom", "edit-simple-boot-devices")  # clears device boot order
 c.add_compare("--seclabel label=foo,bar,baz,UNKNOWN=val,relabel=on", "edit-simple-security")
 c.add_compare(
     "--features eoi=on,hyperv_relaxed=off,acpi=", "edit-simple-features", precompare_check="8.0.0"

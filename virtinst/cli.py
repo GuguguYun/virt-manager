@@ -3146,7 +3146,18 @@ class ParserBoot(VirtCLIParser):
         if self.optdict.get("uefi", -1) is None:
             self.optdict["uefi"] = "on"
 
-        return super()._parse(inst)
+        ret = super()._parse(inst)
+
+        if inst.bootorder:
+            # <os><boot dev=.../> and per-device <boot order=.../> are
+            # mutually exclusive in libvirt, so a boot device list replaces
+            # any per-device boot order. This is the inverse of what
+            # Guest.reorder_boot_order() does for --disk boot.order=
+            for dev in self.guest.devices.get_all():
+                dev.boot.order = None
+                dev.boot.loadparm = None
+
+        return ret
 
     ###################
     # Option handling #
