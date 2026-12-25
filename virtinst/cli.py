@@ -3137,6 +3137,12 @@ class ParserBoot(VirtCLIParser):
                 boot_order.append(cliname)
 
         if boot_order:
+            # <os><boot dev=.../> and per-device <boot order=.../> are
+            # mutually exclusive in libvirt, so an explicit boot device
+            # list replaces any per-device boot order. This is the inverse
+            # of what Guest.reorder_boot_order() does for --disk boot.order=
+            for dev in self.guest.devices.get_all():
+                dev.boot.order = None
             inst.bootorder = boot_order
 
     def _parse(self, inst):
