@@ -59,6 +59,8 @@ class DomainFeatures(XMLBuilder):
     vmcoreinfo = XMLProperty("./vmcoreinfo/@state", is_onoff=True)
     ioapic_driver = XMLProperty("./ioapic/@driver")
     msrs_unknown = XMLProperty("./msrs/@unknown")
+    tcg_tb_cache = XMLProperty("./tcg/tb-cache", is_int=True)
+    tcg_tb_cache_unit = XMLProperty("./tcg/tb-cache/@unit")
 
     ##################
     # Default config #
